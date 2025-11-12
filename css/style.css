@@ -1,0 +1,256 @@
+/* ====== Root Colors ====== */
+:root {
+    --primary: #00B87B; /* Primary theme color (Green) */
+    --secondary: #314355; /* Dark background for sidebar/footer */
+    --light: #F2F2F2; /* Light text color */
+    --dark: #2C3E50; /* A darker shade */
+    --bg-dark: #1c1c1c; /* Main body background */
+    --bg-light: #ffffff;
+}
+
+/* ====== Global Styles ====== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Heebo', sans-serif;
+}
+
+body {
+    background: var(--bg-dark);
+    color: var(--light);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: var(--light);
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--primary);
+}
+
+.text-primary { color: var(--primary) !important; }
+.bg-secondary { background: var(--secondary) !important; }
+
+/* ====== Typography and Headings ====== */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--light);
+}
+
+section h1.title {
+    font-size: 32px;
+    color: var(--light);
+    font-weight: 600;
+    position: relative;
+}
+
+section h1.title::after {
+    content: '';
+    width: 60px;
+    height: 3px;
+    background: var(--primary);
+    display: block;
+    margin-top: 5px;
+    border-radius: 2px;
+}
+
+/* ====== Sidebar/Sticky Content ====== */
+.sticky-lg-top {
+    background: var(--secondary);
+    padding: 20px;
+    box-shadow: 0 0 45px rgba(0, 0, 0, .08);
+}
+
+/* Profile Picture Styling - Fixes Oval shape by strictly enforcing dimensions */
+.sticky-lg-top img.profile-pic {
+    width: 180px !important; 
+    height: 180px !important; 
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid rgba(255, 255, 255, 0.1);
+    margin: 20px auto 15px auto;
+}
+
+/* Sidebar typed-text */
+.typed-text-output {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+/* Social Icon Buttons Wrapper */
+.btn-square {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: var(--light);
+    transition: all 0.3s;
+}
+
+.btn-square:hover {
+    background: var(--primary);
+    color: var(--bg-dark);
+}
+
+/* --- UPWORK IMAGE SPECIFIC STYLING (Ensures image alignment) --- */
+.upwork-image-icon, .upwork-image-icon-footer {
+    width: 28px; 
+    height: 28px;
+    display: block;
+    border-radius: 50%;
+}
+
+/* Fixes alignment when using an image inside the button */
+.upwork-link, .upwork-link-footer {
+    padding: 0; 
+    line-height: 1;
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+}
+.upwork-link:hover, .upwork-link-footer:hover {
+    background: var(--primary);
+}
+/* --- END UPWORK FIX --- */
+
+
+/* Sidebar CV buttons */
+.sticky-lg-top .btn {
+    border-radius: 0;
+    font-weight: 500;
+    color: var(--light);
+}
+
+.sticky-lg-top .btn-scroll:hover, .sticky-lg-top .btn.w-50.border-end:hover {
+    background: var(--primary);
+    color: var(--dark);
+}
+
+/* ====== Skills Progress Bars ====== */
+.skill p {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.progress {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.progress-bar {
+    height: 8px;
+    border-radius: 10px;
+    transition: width 1s ease-in-out;
+}
+
+/* ====== Experience Timeline FIX: NO MARKERS (Only Vertical Line) ====== */
+
+.border-start {
+    /* Keep the vertical line */
+    border-left: 3px solid var(--primary) !important;
+}
+
+/* Ensure no markers are displayed */
+.bi-arrow-right {
+    display: none !important;
+}
+
+/* THIS REMOVES THE BULLET POINTS */
+.position-relative::before {
+    content: none !important; 
+}
+
+/* ====== Portfolio Hover Effect ====== */
+.portfolio-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.portfolio-btn {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 184, 123, 0.8); 
+    opacity: 0;
+    transition: 0.5s;
+}
+
+.portfolio-item:hover .portfolio-btn {
+    opacity: 1;
+}
+
+.portfolio-btn i {
+    font-size: 30px;
+    color: var(--light);
+}
+
+/* ====== Contact Section ====== */
+#contact a {
+    color: var(--primary);
+}
+
+.form-control {
+    background: var(--secondary) !important;
+    color: var(--light) !important;
+    border-color: var(--secondary) !important;
+}
+
+.form-floating label {
+    color: var(--light) !important;
+}
+
+/* ====== Footer ====== */
+.bg-secondary .btn-dark {
+    background: var(--bg-dark) !important;
+    border: 1px solid var(--bg-dark);
+}
+.bg-secondary .btn-dark:hover {
+    background: var(--primary) !important;
+}
+
+/* Back to Top icon styling */
+.back-to-top {
+    position: fixed;
+    display: none;
+    right: 30px;
+    bottom: 30px;
+    background: var(--primary);
+    color: var(--dark);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    z-index: 999;
+    transition: 0.5s;
+}
+
+.back-to-top:hover {
+    background: var(--light);
+    color: var(--primary);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991.98px) {
+    .sticky-lg-top {
+        position: relative !important;
+        top: 0 !important;
+        height: auto !important;
+        margin-bottom: 30px;
+        padding-bottom: 40px;
+    }
+}
